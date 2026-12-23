@@ -34,6 +34,7 @@
             </intent-filter>
         </activity>
 
+
         <!-- Billing Screen (formerly MainActivity) -->
         <activity
             android:name=".BillActivity"
@@ -45,10 +46,15 @@
             android:name=".ProductListActivity"
             android:label="Manage Products" />
 
-        <!-- Printer Settings -->
+        <!-- Settings (printers, paper, bank details) -->
         <activity
             android:name=".PrinterSettingsActivity"
-            android:label="Printer Settings" />
+            android:label="Settings" />
+        <activity
+            android:name=".DailyReportActivity"
+            android:label="Daily Report" />
+        <activity android:name=".GodownActivity" android:label="Godown Stock" />
+        <activity android:name=".CreditActivity" android:label="Credit Customers" />
 
     </application>
 

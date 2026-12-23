@@ -19,8 +19,20 @@ class HomeActivity : AppCompatActivity() {
             startActivity(Intent(this, ProductListActivity::class.java))
         }
 
+        findViewById<Button>(R.id.btnGodownStock).setOnClickListener {
+            startActivity(Intent(this, GodownActivity::class.java))
+        }
+
         findViewById<Button>(R.id.btnPrinterSettings).setOnClickListener {
             startActivity(Intent(this, PrinterSettingsActivity::class.java))
+        }
+
+        findViewById<Button>(R.id.btnDailyReport).setOnClickListener {
+            startActivity(Intent(this, DailyReportActivity::class.java))
+        }
+
+        findViewById<Button>(R.id.btnCredit).setOnClickListener {
+            startActivity(Intent(this, CreditActivity::class.java))
         }
     }
 }

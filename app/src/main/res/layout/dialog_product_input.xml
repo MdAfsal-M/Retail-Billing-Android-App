@@ -58,6 +58,14 @@
             android:padding="8dp"
             android:background="@drawable/edit_text_bg"
             android:layout_marginTop="4dp"/>
+
+        <TextView
+            android:id="@+id/tvKgAvailable"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="13sp"
+            android:layout_marginTop="4dp"/>
     </LinearLayout>
 
     <!-- Bag options -->
@@ -94,6 +102,27 @@
             android:id="@+id/spinnerBagSize"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Take from"
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"/>
+
+        <Spinner
+            android:id="@+id/spinnerBagLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"/>
+
+        <TextView
+            android:id="@+id/tvBagAvailable"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="13sp"
             android:layout_marginTop="4dp"/>
     </LinearLayout>
 

@@ -200,6 +200,107 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Payment type, what to print, customer details -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@android:color/white"
+        android:padding="8dp"
+        android:layout_marginHorizontal="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <RadioGroup
+                android:id="@+id/radioGroupPayment"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/radioCash"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cash"
+                    android:checked="true"/>
+
+                <RadioButton
+                    android:id="@+id/radioCredit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="Credit"/>
+            </RadioGroup>
+
+            <CheckBox
+                android:id="@+id/cbPrintBill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bill"
+                android:checked="true"/>
+
+            <CheckBox
+                android:id="@+id/cbPrintSlip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Delivery slip"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvToggleCustomer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+ Customer / delivery details (optional)"
+            android:textColor="@color/primary_color"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:padding="4dp"/>
+
+        <LinearLayout
+            android:id="@+id/layoutCustomer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/etCustomerName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Customer name"
+                android:inputType="textPersonName|textCapWords"
+                android:padding="6dp"
+                android:background="@drawable/edit_text_bg_small"
+                android:layout_marginTop="4dp"/>
+
+            <EditText
+                android:id="@+id/etCustomerPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Phone number"
+                android:inputType="phone"
+                android:padding="6dp"
+                android:background="@drawable/edit_text_bg_small"
+                android:layout_marginTop="4dp"/>
+
+            <EditText
+                android:id="@+id/etCustomerAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Address / delivery location"
+                android:inputType="textCapSentences"
+                android:maxLines="2"
+                android:padding="6dp"
+                android:background="@drawable/edit_text_bg_small"
+                android:layout_marginTop="4dp"/>
+        </LinearLayout>
+    </LinearLayout>
+
     <!-- Print and Preview Buttons -->
     <LinearLayout
         android:layout_width="match_parent"

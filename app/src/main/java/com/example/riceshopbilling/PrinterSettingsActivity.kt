@@ -19,9 +19,19 @@ class PrinterSettingsActivity : AppCompatActivity() {
     private lateinit var btnSaveWifi: Button
     private lateinit var etCopies: EditText
     private lateinit var btnSaveCopies: Button
+    private lateinit var etPaperChars: EditText
+    private lateinit var etCutFeed: EditText
+    private lateinit var btnSavePaper: Button
     private lateinit var btnScanBluetooth: Button
     private lateinit var listBluetoothDevices: ListView
     private lateinit var tvSelectedBluetooth: TextView
+    private lateinit var radioCreditInkjet: RadioButton
+    private lateinit var radioCreditThermal: RadioButton
+    private lateinit var btnInkjetSetup: Button
+    private lateinit var spinnerPaper: Spinner
+    private lateinit var etShopAddress: EditText
+    private lateinit var etWatermark: EditText
+    private lateinit var etBankDetails: EditText
 
     private lateinit var bluetoothAdapter: BluetoothAdapter
     private val foundDevices = mutableListOf<BluetoothDevice>()
@@ -38,11 +48,60 @@ class PrinterSettingsActivity : AppCompatActivity() {
         btnSaveWifi = findViewById(R.id.btnSaveWifi)
         etCopies = findViewById(R.id.etCopies)
         btnSaveCopies = findViewById(R.id.btnSaveCopies)
+        etPaperChars = findViewById(R.id.etPaperChars)
+        etCutFeed = findViewById(R.id.etCutFeed)
+        btnSavePaper = findViewById(R.id.btnSavePaper)
         btnScanBluetooth = findViewById(R.id.btnScanBluetooth)
         listBluetoothDevices = findViewById(R.id.listBluetoothDevices)
         tvSelectedBluetooth = findViewById(R.id.tvSelectedBluetooth)
 
+        radioCreditInkjet = findViewById(R.id.radioCreditInkjet)
+        radioCreditThermal = findViewById(R.id.radioCreditThermal)
+        btnInkjetSetup = findViewById(R.id.btnInkjetSetup)
+        spinnerPaper = findViewById(R.id.spinnerPaper)
+        etShopAddress = findViewById(R.id.etShopAddress)
+        etWatermark = findViewById(R.id.etWatermark)
+        etBankDetails = findViewById(R.id.etBankDetails)
+
         sharedPref = getSharedPreferences("printer_settings", Context.MODE_PRIVATE)
+
+        // Printer 2: paper size, sender address, watermark, bank account details
+        val paperAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, PageSpecs.all.map { it.label })
+        paperAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinnerPaper.adapter = paperAdapter
+        val savedPaper = sharedPref.getString("inkjet_paper", "A4")
+        spinnerPaper.setSelection(PageSpecs.all.indexOfFirst { it.code == savedPaper }.coerceAtLeast(0))
+        etShopAddress.setText(sharedPref.getString("shop_address", ReceiptPrinter.SHOP_CITY))
+        etWatermark.setText(sharedPref.getString("watermark_text", "GANI ANBU"))
+        etBankDetails.setText(sharedPref.getString("bank_details", ""))
+        findViewById<Button>(R.id.btnSaveInkjet).setOnClickListener {
+            sharedPref.edit()
+                .putString("inkjet_paper", PageSpecs.all[spinnerPaper.selectedItemPosition].code)
+                .putString("shop_address", etShopAddress.text.toString().trim())
+                .putString("watermark_text", etWatermark.text.toString().trim())
+                .putString("bank_details", etBankDetails.text.toString().trim())
+                .apply()
+            Toast.makeText(this, "Inkjet settings saved", Toast.LENGTH_SHORT).show()
+        }
+
+        // Printer 2: where credit bills go (default: the A4 inkjet)
+        if (sharedPref.getString("credit_printer", "INKJET") == "THERMAL") {
+            radioCreditThermal.isChecked = true
+        } else {
+            radioCreditInkjet.isChecked = true
+        }
+        findViewById<RadioGroup>(R.id.radioGroupCreditPrinter).setOnCheckedChangeListener { _, checkedId ->
+            val value = if (checkedId == R.id.radioCreditThermal) "THERMAL" else "INKJET"
+            sharedPref.edit().putString("credit_printer", value).apply()
+            Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show()
+        }
+        btnInkjetSetup.setOnClickListener {
+            try {
+                startActivity(Intent(android.provider.Settings.ACTION_PRINT_SETTINGS))
+            } catch (e: Exception) {
+                Toast.makeText(this, "Open your phone Settings and search for \"Printing\"", Toast.LENGTH_LONG).show()
+            }
+        }
 
         // Load saved WiFi settings
         etWifiIp.setText(sharedPref.getString("wifi_ip", ""))
@@ -50,6 +109,10 @@ class PrinterSettingsActivity : AppCompatActivity() {
 
         // Load saved copies setting (default 1)
         etCopies.setText(sharedPref.getString("copies", "1"))
+
+        // Paper settings (3-inch printer: 42 characters, feed 8 lines before the cut)
+        etPaperChars.setText(sharedPref.getString("paper_chars", "42"))
+        etCutFeed.setText(sharedPref.getString("cut_feed", "8"))
 
         // Load saved Bluetooth MAC
         val savedMac = sharedPref.getString("bluetooth_mac", "")
@@ -63,6 +126,10 @@ class PrinterSettingsActivity : AppCompatActivity() {
 
         btnSaveCopies.setOnClickListener {
             saveCopiesSetting()
+        }
+
+        btnSavePaper.setOnClickListener {
+            savePaperSettings()
         }
 
         // Bluetooth setup
@@ -121,6 +188,24 @@ class PrinterSettingsActivity : AppCompatActivity() {
             .putString("copies", copiesStr)
             .apply()
         Toast.makeText(this, "Copies setting saved", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun savePaperSettings() {
+        val chars = etPaperChars.text.toString().trim().toIntOrNull()
+        val feed = etCutFeed.text.toString().trim().toIntOrNull()
+        if (chars == null || chars < 24 || chars > 64) {
+            Toast.makeText(this, "Characters per line must be 24 to 64 (3-inch printer: 42 or 48)", Toast.LENGTH_LONG).show()
+            return
+        }
+        if (feed == null || feed < 0 || feed > 30) {
+            Toast.makeText(this, "Feed lines must be 0 to 30", Toast.LENGTH_SHORT).show()
+            return
+        }
+        sharedPref.edit()
+            .putString("paper_chars", chars.toString())
+            .putString("cut_feed", feed.toString())
+            .apply()
+        Toast.makeText(this, "Paper settings saved", Toast.LENGTH_SHORT).show()
     }
 
     private fun scanBluetoothDevices() {
